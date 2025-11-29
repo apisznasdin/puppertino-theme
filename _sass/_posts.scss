@@ -1,0 +1,224 @@
+// ==========================================================================
+// Posts
+// ==========================================================================
+
+// Post list
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-item {
+  margin: 0 0 $spacing-xl;
+  padding-bottom: $spacing-xl;
+  border-bottom: 1px solid $color-border-light;
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+// Post preview (in lists)
+.post-preview {
+  .post-header {
+    margin-bottom: $spacing-md;
+  }
+
+  .post-title {
+    font-size: $font-size-h3;
+    margin-bottom: $spacing-sm;
+
+    a {
+      color: $color-text;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm $spacing-md;
+    font-size: $font-size-small;
+    color: $color-text-muted;
+  }
+
+  .post-excerpt {
+    color: $color-text-secondary;
+    margin-bottom: $spacing-md;
+    line-height: $line-height-base;
+  }
+
+  .read-more {
+    font-size: $font-size-small;
+    font-weight: 500;
+    color: $color-primary;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Single post
+.post {
+  .post-header {
+    margin-bottom: $spacing-xl;
+    padding-bottom: $spacing-lg;
+    border-bottom: 1px solid $color-border-light;
+  }
+
+  .post-title {
+    font-size: $font-size-h1;
+    margin-bottom: $spacing-md;
+
+    @media (max-width: $breakpoint-md) {
+      font-size: 2rem;
+    }
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm $spacing-lg;
+    font-size: $font-size-small;
+    color: $color-text-muted;
+    margin-bottom: $spacing-md;
+
+    a {
+      color: $color-text-secondary;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  .reading-time {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    &::before {
+      content: '•';
+      margin-right: $spacing-xs;
+    }
+  }
+}
+
+// Post tags
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+// Tag styles
+.tag {
+  display: inline-block;
+  padding: $spacing-xs $spacing-sm;
+  font-size: $font-size-smaller;
+  font-weight: 500;
+  color: $color-primary;
+  background-color: rgba($color-primary, 0.1);
+  border-radius: $border-radius-sm;
+  text-decoration: none;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: rgba($color-primary, 0.2);
+    text-decoration: none;
+  }
+
+  &.tag-small {
+    padding: 2px $spacing-xs;
+    font-size: 10px;
+  }
+}
+
+// Post footer
+.post-footer {
+  margin-top: $spacing-2xl;
+  padding-top: $spacing-xl;
+  border-top: 1px solid $color-border-light;
+}
+
+// Post navigation
+.post-navigation {
+  .nav-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+
+    @media (min-width: $breakpoint-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .nav-previous,
+  .nav-next {
+    display: flex;
+    flex-direction: column;
+    padding: $spacing-md;
+    background-color: $color-background-secondary;
+    border-radius: $border-radius-md;
+    text-decoration: none;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: rgba($color-primary, 0.05);
+      text-decoration: none;
+    }
+  }
+
+  .nav-next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .nav-label {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: $font-size-smaller;
+    font-weight: 500;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: $spacing-xs;
+  }
+
+  .nav-title {
+    font-size: $font-size-small;
+    color: $color-text;
+    font-weight: 500;
+  }
+
+  .nav-empty {
+    display: none;
+
+    @media (min-width: $breakpoint-md) {
+      display: block;
+    }
+  }
+}
+
+// Recent posts (home)
+.recent-posts {
+  .view-all-link {
+    display: inline-block;
+    margin-top: $spacing-lg;
+    font-weight: 500;
+    color: $color-primary;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

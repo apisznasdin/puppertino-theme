@@ -1,0 +1,270 @@
+// ==========================================================================
+// Dark Mode & Theme Toggle
+// ==========================================================================
+
+// CSS Custom Properties for theming
+:root,
+[data-theme="light"] {
+  --color-primary: #{$color-primary};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-text: #{$color-text};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-muted: #{$color-text-muted};
+  --color-background: #{$color-background};
+  --color-background-secondary: #{$color-background-secondary};
+  --color-border: #{$color-border};
+  --color-border-light: #{$color-border-light};
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --color-primary: #{$color-dark-primary};
+  --color-primary-hover: #{$color-dark-primary-hover};
+  --color-text: #{$color-dark-text};
+  --color-text-secondary: #{$color-dark-text-secondary};
+  --color-text-muted: #{$color-dark-text-muted};
+  --color-background: #{$color-dark-background};
+  --color-background-secondary: #{$color-dark-background-secondary};
+  --color-border: #{$color-dark-border};
+  --color-border-light: #{$color-dark-border-light};
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+// Apply CSS variables to base elements
+body {
+  color: var(--color-text);
+  background-color: var(--color-background);
+  transition: background-color $transition-base, color $transition-base;
+}
+
+// Theme Toggle Button
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-radius: $border-radius-md;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: var(--color-background-secondary);
+    color: var(--color-text);
+  }
+
+  .icon-sun,
+  .icon-moon {
+    transition: transform $transition-fast;
+  }
+
+  .icon-sun {
+    display: none;
+  }
+
+  .icon-moon {
+    display: block;
+  }
+}
+
+// Desktop theme toggle
+.desktop-theme-toggle {
+  display: none;
+
+  @media (min-width: $breakpoint-md) {
+    display: flex;
+  }
+}
+
+// Mobile theme toggle (in mobile menu)
+.mobile-theme-toggle {
+  width: 44px;
+  height: 44px;
+}
+
+.mobile-menu-actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+// Dark mode overrides for specific components
+[data-theme="dark"] {
+  // Header
+  .site-header {
+    background-color: rgba($color-dark-background, 0.85);
+    border-bottom-color: var(--color-border-light);
+  }
+
+  // Links
+  a {
+    color: var(--color-primary);
+
+    &:hover {
+      color: var(--color-primary-hover);
+    }
+  }
+
+  // Headings
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text);
+  }
+
+  // Code blocks (PrismJS Okaidia works well in dark mode)
+  code:not([class*="language-"]) {
+    background-color: var(--color-background-secondary);
+    color: var(--color-text);
+  }
+
+  // Blockquotes
+  blockquote {
+    background-color: var(--color-background-secondary);
+    border-left-color: var(--color-primary);
+    color: var(--color-text-secondary);
+  }
+
+  // Tables
+  th {
+    background-color: var(--color-background-secondary);
+  }
+
+  th, td {
+    border-color: var(--color-border);
+  }
+
+  // Cards and sections
+  .project-card {
+    background-color: var(--color-background);
+    border-color: var(--color-border-light);
+
+    &:hover {
+      border-color: var(--color-border);
+    }
+  }
+
+  // Tags
+  .tag {
+    color: var(--color-primary);
+    background-color: rgba($color-dark-primary, 0.15);
+
+    &:hover {
+      background-color: rgba($color-dark-primary, 0.25);
+    }
+  }
+
+  .tech-tag {
+    color: var(--color-text-secondary);
+    background-color: var(--color-background-secondary);
+  }
+
+  // Accordion
+  .accordion-header {
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    &:hover,
+    &[aria-expanded="true"] {
+      background-color: var(--color-background-secondary);
+    }
+  }
+
+  .accordion-content {
+    background-color: var(--color-background);
+  }
+
+  // Search
+  .search-input {
+    background-color: var(--color-background);
+    border-color: var(--color-border);
+    color: var(--color-text);
+
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+  }
+
+  .search-overlay {
+    background-color: var(--color-background);
+    border-bottom-color: var(--color-border-light);
+  }
+
+  // Mobile menu
+  .mobile-menu-overlay {
+    background-color: var(--color-background);
+  }
+
+  // Footer
+  .site-footer {
+    background-color: var(--color-background-secondary);
+    border-top-color: var(--color-border-light);
+  }
+
+  // Pagination
+  .pagination-item a,
+  .pagination-item span {
+    background-color: var(--color-background-secondary);
+    color: var(--color-text-secondary);
+  }
+
+  // Navigation active state
+  .nav-item.active a,
+  .mobile-nav-item.active a {
+    color: var(--color-primary);
+  }
+
+  // Post navigation
+  .nav-previous,
+  .nav-next {
+    background-color: var(--color-background-secondary);
+  }
+
+  // Categories/Tags cloud
+  .tags-cloud,
+  .categories-nav {
+    background-color: var(--color-background-secondary);
+  }
+
+  .tag-cloud-item,
+  .category-nav-item {
+    background-color: var(--color-background);
+    color: var(--color-text-secondary);
+  }
+
+  // Social links
+  .social-links a,
+  .footer-social a {
+    background-color: var(--color-background-secondary);
+    color: var(--color-text-secondary);
+  }
+
+  // Note status badges
+  .note-status {
+    background-color: var(--color-background-secondary);
+  }
+
+  // Selection
+  ::selection {
+    background-color: rgba($color-dark-primary, 0.3);
+  }
+
+  // Images (optional subtle adjustment)
+  img {
+    opacity: 0.95;
+  }
+}
+
+// Smooth transitions for theme switching
+* {
+  transition: background-color $transition-fast, 
+              border-color $transition-fast,
+              color $transition-fast;
+}
+
+// Disable transitions on page load to prevent flash
+.no-transitions * {
+  transition: none !important;
+}

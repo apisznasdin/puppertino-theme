@@ -1,0 +1,65 @@
+---
+layout: default
+---
+
+<div class="categories-page">
+  <header class="page-header">
+    <h1 class="page-title">{{ page.title | default: "Categories" }}</h1>
+    {% if page.description %}
+    <p class="page-description">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  <div class="page-content">
+    {{ content }}
+  </div>
+
+  {% assign categories = site.categories | sort %}
+
+  {% if categories.size > 0 %}
+  <nav class="categories-nav">
+    {% for category in categories %}
+    {% assign category_name = category[0] %}
+    {% assign category_posts = category[1] %}
+    <a href="#{{ category_name | slugify }}" class="category-nav-item">
+      {{ category_name }}
+      <span class="category-count">({{ category_posts.size }})</span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <div class="categories-list">
+    {% for category in categories %}
+    {% assign category_name = category[0] %}
+    {% assign category_posts = category[1] %}
+    
+    <section class="category-section" id="{{ category_name | slugify }}">
+      <h2 class="category-title">
+        <span class="category-name">{{ category_name }}</span>
+        <span class="category-post-count">{{ category_posts.size }} post{% if category_posts.size != 1 %}s{% endif %}</span>
+      </h2>
+      
+      <ul class="category-posts">
+        {% for post in category_posts %}
+        <li class="category-post-item">
+          <article class="post-summary">
+            <h3 class="post-title">
+              <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+            </h3>
+            <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">
+              {{ post.date | date: "%b %d, %Y" }}
+            </time>
+            {% if post.excerpt %}
+            <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</p>
+            {% endif %}
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="no-categories">No categories found. Add categories to your posts using the <code>categories</code> front matter.</p>
+  {% endif %}
+</div>

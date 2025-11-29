@@ -1,0 +1,108 @@
+// ==========================================================================
+// Layout - Two-column CSS Grid with content-first DOM order
+// ==========================================================================
+
+.site-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $grid-gap;
+  max-width: $max-width-content;
+  margin: 0 auto;
+  padding: $spacing-lg;
+  min-height: calc(100vh - #{$header-height} - 200px);
+
+  @media (min-width: $breakpoint-lg) {
+    grid-template-columns: 1fr $sidebar-width;
+    padding: $spacing-xl;
+  }
+}
+
+// Main content area - comes first in DOM for SEO
+.main-content {
+  order: 1; // Ensures main content comes first in DOM
+  min-width: 0; // Prevent grid blowout with long content
+  max-width: $max-width-text;
+
+  @media (min-width: $breakpoint-lg) {
+    order: 1;
+    max-width: none;
+  }
+}
+
+// Sidebar - comes second in DOM
+.sidebar {
+  order: 2;
+
+  @media (min-width: $breakpoint-lg) {
+    order: 2;
+    position: sticky;
+    top: calc(#{$header-height} + #{$spacing-lg});
+    height: fit-content;
+    max-height: calc(100vh - #{$header-height} - #{$spacing-xl});
+    overflow-y: auto;
+  }
+}
+
+// Page content wrapper
+.page-content,
+.post-content,
+.note-content {
+  line-height: $line-height-loose;
+
+  h2 {
+    margin-top: $spacing-2xl;
+    margin-bottom: $spacing-md;
+  }
+
+  h3 {
+    margin-top: $spacing-xl;
+    margin-bottom: $spacing-md;
+  }
+
+  h4, h5, h6 {
+    margin-top: $spacing-lg;
+    margin-bottom: $spacing-sm;
+  }
+
+  img {
+    margin: $spacing-lg 0;
+    border-radius: $border-radius-md;
+  }
+}
+
+// Page header
+.page-header {
+  margin-bottom: $spacing-xl;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1px solid $color-border-light;
+}
+
+.page-title {
+  font-size: $font-size-h1;
+  margin-bottom: $spacing-sm;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: 2rem;
+  }
+}
+
+.page-description {
+  color: $color-text-secondary;
+  font-size: $font-size-large;
+  margin-bottom: 0;
+}
+
+// Section titles
+.section-title {
+  font-size: $font-size-h3;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $color-border-light;
+}
+
+// Container utility
+.container {
+  max-width: $max-width-content;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}

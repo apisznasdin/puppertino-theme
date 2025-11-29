@@ -1,0 +1,154 @@
+// ==========================================================================
+// Search
+// ==========================================================================
+
+// Search input wrapper
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: $spacing-md;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $color-text-muted;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: $spacing-md $spacing-md $spacing-md calc(#{$spacing-md} + 28px);
+  font-size: 1rem;
+  font-family: inherit;
+  color: $color-text;
+  background-color: $color-background;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-lg;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+}
+
+.search-close {
+  position: absolute;
+  right: $spacing-sm;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: $color-text-muted;
+  cursor: pointer;
+  border-radius: $border-radius-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-background-secondary;
+    color: $color-text;
+  }
+}
+
+// Search results
+.search-results {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.search-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.search-result-item {
+  margin: 0;
+
+  a {
+    display: block;
+    padding: $spacing-md;
+    text-decoration: none;
+    border-radius: $border-radius-md;
+    transition: background-color $transition-fast;
+
+    &:hover {
+      background-color: $color-background-secondary;
+      text-decoration: none;
+    }
+  }
+}
+
+.search-result-title {
+  display: block;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: $spacing-xs;
+}
+
+.search-result-type {
+  display: inline-block;
+  padding: 2px $spacing-xs;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  background-color: var(--color-background-secondary);
+  border-radius: $border-radius-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.search-result-excerpt {
+  display: block;
+  font-size: $font-size-small;
+  color: var(--color-text-secondary);
+  line-height: $line-height-base;
+}
+
+.search-result-date {
+  display: block;
+  font-size: $font-size-smaller;
+  color: $color-text-muted;
+  margin-top: $spacing-xs;
+}
+
+.search-no-results {
+  padding: $spacing-lg;
+  text-align: center;
+  color: $color-text-muted;
+  font-style: italic;
+}
+
+// Overlay search specific
+.search-overlay {
+  .search-input {
+    font-size: 1.125rem;
+    padding: $spacing-lg $spacing-lg $spacing-lg calc(#{$spacing-lg} + 32px);
+  }
+
+  .search-icon {
+    left: $spacing-lg;
+    width: 24px;
+    height: 24px;
+  }
+
+  .search-results {
+    margin-top: $spacing-md;
+    max-height: 60vh;
+  }
+}

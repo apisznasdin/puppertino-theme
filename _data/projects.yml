@@ -1,0 +1,30 @@
+# Projects data file
+# Add your projects here
+
+- title: "Project Name"
+  description: "A brief description of your project. Explain what it does and why it's interesting."
+  image: "/assets/images/project-1.jpg"
+  url: "https://example.com"
+  github: "https://github.com/username/project"
+  technologies:
+    - Ruby
+    - Jekyll
+    - SCSS
+
+- title: "Another Project"
+  description: "Description of your second project. Highlight key features and achievements."
+  image: "/assets/images/project-2.jpg"
+  url: "https://example.com"
+  github: "https://github.com/username/project-2"
+  technologies:
+    - JavaScript
+    - React
+    - Node.js
+
+- title: "Third Project"
+  description: "A third project to showcase. Can include personal or professional work."
+  url: "https://example.com"
+  technologies:
+    - Python
+    - Django
+    - PostgreSQL

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <meta name="color-scheme" content="light dark">
+  
+  {% seo %}
+  {% feed_meta %}
+  
+  <!-- Puppertino CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/puppertino@1.0.0/dist/css/puppertino.min.css">
+  
+  <!-- PrismJS Okaidia Theme -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-okaidia.min.css">
+  
+  <!-- Theme Styles -->
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+  
+  <!-- Base URL for JavaScript -->
+  <meta name="baseurl" content="{{ site.baseurl }}">
+  
+  <!-- Theme Detection Script (runs early to prevent flash) -->
+  <script>
+    (function() {
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = stored || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  {% if site.puppertino_minimalist.google_analytics and jekyll.environment == 'production' %}
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.puppertino_minimalist.google_analytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.puppertino_minimalist.google_analytics }}');
+  </script>
+  {% endif %}
+</head>
+<body>
+  {% include header.html %}
+  
+  <div class="site-wrapper">
+    <main class="main-content" id="main-content">
+      {{ content }}
+    </main>
+    
+    {% include sidebar.html %}
+  </div>
+  
+  {% include footer.html %}
+  
+  <!-- Mobile Menu Overlay -->
+  {% include mobile-menu.html %}
+  
+  <!-- PrismJS -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  
+  {% if site.puppertino_minimalist.search.enabled != false %}
+  <!-- Simple Jekyll Search -->
+  <script src="https://cdn.jsdelivr.net/npm/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"></script>
+  <script src="{{ '/assets/js/search.js' | relative_url }}"></script>
+  {% endif %}
+  
+  <!-- Theme Scripts -->
+  <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

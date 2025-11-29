@@ -1,0 +1,118 @@
+# Puppertino Minimalist Theme - Default Configuration
+# Override these values in your site's _config.yml
+
+# Site settings
+title: My Site
+description: A minimalist Jekyll site powered by Puppertino
+author: Your Name
+email: your@email.com
+url: ""
+baseurl: ""
+
+# Build settings
+markdown: kramdown
+highlighter: none # Disable Rouge - we use PrismJS instead
+
+kramdown:
+  input: GFM
+  syntax_highlighter: none
+  syntax_highlighter_opts:
+    disable: true
+
+# Pagination
+paginate: 10
+paginate_path: "/blog/page:num/"
+
+# Plugins
+plugins:
+  - jekyll-paginate
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+
+# Collections
+collections:
+  notes:
+    output: true
+    permalink: /notes/:path/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "notes"
+    values:
+      layout: "note"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+# Theme configuration
+puppertino_minimalist:
+  # Profile/Avatar (shown in sidebar)
+  profile:
+    avatar: # /assets/images/avatar.jpg
+    name: # Your Name
+    bio: # A short bio about yourself
+    location: # City, Country
+  
+  # Navigation links
+  navigation:
+    - title: Home
+      url: /
+    - title: Blog
+      url: /blog/
+    - title: Projects
+      url: /projects/
+    - title: Notes
+      url: /notes/
+    - title: Tags
+      url: /tags/
+    - title: Categories
+      url: /categories/
+  
+  # Social links (shown in footer/sidebar)
+  social:
+    github: # your-username
+    twitter: # your-handle
+    linkedin: # your-profile
+    email: # your@email.com
+  
+  # Google Analytics 4 (only in production)
+  google_analytics: # G-XXXXXXXXXX
+  
+  # Search settings
+  search:
+    enabled: true
+    placeholder: "Search..."
+  
+  # Sidebar settings
+  sidebar:
+    show_recent_posts: true
+    recent_posts_count: 5
+    show_tags: true
+    show_categories: true
+  
+  # Date format
+  date_format: "%B %d, %Y"
+
+# Exclude from processing
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+  - "*.gemspec"
+  - README.md
+  - CHANGELOG.md
+  - LICENSE

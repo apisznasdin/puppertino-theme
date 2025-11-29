@@ -1,0 +1,43 @@
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  <ul class="pagination-list">
+    {% if paginator.previous_page %}
+    <li class="pagination-item pagination-prev">
+      <a href="{{ paginator.previous_page_path | relative_url }}" aria-label="Previous page">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Previous</span>
+      </a>
+    </li>
+    {% else %}
+    <li class="pagination-item pagination-prev disabled">
+      <span aria-disabled="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Previous</span>
+      </span>
+    </li>
+    {% endif %}
+
+    <li class="pagination-info">
+      <span class="pagination-current">Page {{ paginator.page }}</span>
+      <span class="pagination-separator">of</span>
+      <span class="pagination-total">{{ paginator.total_pages }}</span>
+    </li>
+
+    {% if paginator.next_page %}
+    <li class="pagination-item pagination-next">
+      <a href="{{ paginator.next_page_path | relative_url }}" aria-label="Next page">
+        <span>Next</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+    </li>
+    {% else %}
+    <li class="pagination-item pagination-next disabled">
+      <span aria-disabled="true">
+        <span>Next</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </span>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}

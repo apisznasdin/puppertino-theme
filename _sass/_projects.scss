@@ -1,0 +1,136 @@
+// ==========================================================================
+// Projects
+// ==========================================================================
+
+.projects-page {
+  .no-projects {
+    text-align: center;
+    padding: $spacing-2xl;
+    color: $color-text-muted;
+    font-style: italic;
+
+    code {
+      font-size: $font-size-small;
+    }
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-xl;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: $breakpoint-xl) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $color-background;
+  border: 1px solid $color-border-light;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $color-border;
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+}
+
+.project-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: $color-background-secondary;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-base;
+  }
+
+  .project-card:hover & img {
+    transform: scale(1.02);
+  }
+}
+
+.project-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-lg;
+}
+
+.project-title {
+  font-size: $font-size-h4;
+  margin-bottom: $spacing-sm;
+
+  a {
+    color: $color-text;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+.project-description {
+  flex: 1;
+  font-size: $font-size-small;
+  color: $color-text-secondary;
+  line-height: $line-height-base;
+  margin-bottom: $spacing-md;
+}
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-md;
+}
+
+.tech-tag {
+  display: inline-block;
+  padding: 2px $spacing-sm;
+  font-size: $font-size-smaller;
+  font-weight: 500;
+  color: $color-text-secondary;
+  background-color: $color-background-secondary;
+  border-radius: $border-radius-sm;
+}
+
+.project-links {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: auto;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border-light;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-small;
+  font-weight: 500;
+  color: $color-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}

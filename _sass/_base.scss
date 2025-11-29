@@ -1,0 +1,165 @@
+// ==========================================================================
+// Base Styles
+// ==========================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: $font-size-base;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: 1rem;
+  line-height: $line-height-base;
+  color: $color-text;
+  background-color: $color-background;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: $spacing-md;
+  font-weight: 600;
+  line-height: $line-height-tight;
+  color: $color-text;
+}
+
+h1 { font-size: $font-size-h1; }
+h2 { font-size: $font-size-h2; }
+h3 { font-size: $font-size-h3; }
+h4 { font-size: $font-size-h4; }
+
+p {
+  margin-top: 0;
+  margin-bottom: $spacing-md;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary-hover;
+    text-decoration: underline;
+  }
+}
+
+// Lists
+ul, ol {
+  margin-top: 0;
+  margin-bottom: $spacing-md;
+  padding-left: $spacing-xl;
+}
+
+li {
+  margin-bottom: $spacing-xs;
+}
+
+// Code
+code {
+  font-family: $font-family-mono;
+  font-size: 0.875em;
+  padding: 0.125em 0.375em;
+  background-color: $color-background-secondary;
+  border-radius: $border-radius-sm;
+}
+
+pre {
+  font-family: $font-family-mono;
+  font-size: $font-size-small;
+  line-height: 1.5;
+  margin: 0 0 $spacing-lg;
+  padding: $spacing-lg;
+  background-color: #272822; // Okaidia theme background
+  border-radius: $border-radius-md;
+  overflow-x: auto;
+
+  code {
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+    color: #f8f8f2; // Okaidia theme text color
+  }
+}
+
+// Blockquote
+blockquote {
+  margin: 0 0 $spacing-lg;
+  padding: $spacing-md $spacing-lg;
+  border-left: 4px solid $color-primary;
+  background-color: $color-background-secondary;
+  font-style: italic;
+  color: $color-text-secondary;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Images
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Tables
+table {
+  width: 100%;
+  margin-bottom: $spacing-lg;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border;
+  text-align: left;
+}
+
+th {
+  background-color: $color-background-secondary;
+  font-weight: 600;
+}
+
+// Horizontal rule
+hr {
+  margin: $spacing-xl 0;
+  border: 0;
+  border-top: 1px solid $color-border-light;
+}
+
+// Selection
+::selection {
+  background-color: rgba($color-primary, 0.2);
+  color: $color-text;
+}
+
+// Focus styles
+:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// Screen reader only
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,73 @@
+---
+layout: default
+---
+
+<div class="tags-page">
+  <header class="page-header">
+    <h1 class="page-title">{{ page.title | default: "Tags" }}</h1>
+    {% if page.description %}
+    <p class="page-description">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  <div class="page-content">
+    {{ content }}
+  </div>
+
+  {% assign all_tags = site.posts | map: "tags" | compact | uniq | sort_natural %}
+  {% assign note_tags = site.notes | map: "tags" | compact | uniq %}
+  {% assign combined_tags = all_tags | concat: note_tags | uniq | sort_natural %}
+
+  {% if combined_tags.size > 0 %}
+  <div class="tags-cloud">
+    {% for tag in combined_tags %}
+    {% assign tag_posts = site.posts | where_exp: "post", "post.tags contains tag" %}
+    {% assign tag_notes = site.notes | where_exp: "note", "note.tags contains tag" %}
+    {% assign tag_count = tag_posts.size | plus: tag_notes.size %}
+    <a href="#{{ tag | slugify }}" 
+       class="tag-cloud-item" 
+       data-count="{{ tag_count }}">
+      {{ tag }} <span class="tag-count">({{ tag_count }})</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="tags-list">
+    {% for tag in combined_tags %}
+    {% assign tag_posts = site.posts | where_exp: "post", "post.tags contains tag" %}
+    {% assign tag_notes = site.notes | where_exp: "note", "note.tags contains tag" %}
+    
+    <section class="tag-section" id="{{ tag | slugify }}">
+      <h2 class="tag-title">
+        <span class="tag-name">{{ tag }}</span>
+        <span class="tag-count">{{ tag_posts.size | plus: tag_notes.size }} item{% if tag_posts.size | plus: tag_notes.size != 1 %}s{% endif %}</span>
+      </h2>
+      
+      <ul class="tagged-items">
+        {% for post in tag_posts %}
+        <li class="tagged-item">
+          <span class="item-type">Post</span>
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          <time datetime="{{ post.date | date_to_xmlschema }}">
+            {{ post.date | date: "%b %d, %Y" }}
+          </time>
+        </li>
+        {% endfor %}
+        
+        {% for note in tag_notes %}
+        <li class="tagged-item">
+          <span class="item-type item-type-note">Note</span>
+          <a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
+          {% if note.topic %}
+          <span class="item-topic">{{ note.topic }}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="no-tags">No tags found. Add tags to your posts and notes using the <code>tags</code> front matter.</p>
+  {% endif %}
+</div>

@@ -1,0 +1,75 @@
+// ==========================================================================
+// Profile / Avatar Styles
+// ==========================================================================
+
+.sidebar-profile {
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto $spacing-md;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--color-border-light);
+  box-shadow: $shadow-md;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: $shadow-lg;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-base;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.profile-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: $spacing-xs;
+}
+
+.profile-bio {
+  font-size: $font-size-small;
+  color: var(--color-text-secondary);
+  line-height: $line-height-base;
+  margin-bottom: $spacing-sm;
+}
+
+.profile-location {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-smaller;
+  color: var(--color-text-muted);
+  margin: 0;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: $breakpoint-lg - 1px) {
+  .sidebar-profile {
+    display: none; // Hidden on mobile since sidebar is hidden
+  }
+}
+
+// Dark mode adjustments
+[data-theme="dark"] {
+  .profile-avatar {
+    border-color: var(--color-border);
+  }
+}

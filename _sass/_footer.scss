@@ -1,0 +1,143 @@
+// ==========================================================================
+// Footer
+// ==========================================================================
+
+.site-footer {
+  margin-top: $spacing-3xl;
+  padding: $spacing-2xl 0;
+  background-color: $color-background-secondary;
+  border-top: 1px solid $color-border-light;
+}
+
+.footer-container {
+  max-width: $max-width-content;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-xl;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: start;
+  }
+}
+
+// Footer branding
+.footer-branding {
+  .footer-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $color-text;
+    margin-bottom: $spacing-sm;
+  }
+
+  .footer-description {
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    margin: 0;
+    line-height: $line-height-base;
+  }
+}
+
+// Footer navigation
+.footer-nav {
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm $spacing-lg;
+
+    @media (min-width: $breakpoint-md) {
+      flex-direction: column;
+      gap: $spacing-sm;
+    }
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+// Footer social
+.footer-social {
+  display: flex;
+  gap: $spacing-md;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: $color-text-secondary;
+    background-color: $color-background;
+    border-radius: $border-radius-md;
+    transition: all $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+      background-color: rgba($color-primary, 0.1);
+    }
+  }
+}
+
+// Footer bottom
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $color-border;
+  text-align: center;
+
+  @media (min-width: $breakpoint-md) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+}
+
+.copyright {
+  font-size: $font-size-small;
+  color: $color-text-muted;
+  margin: 0;
+
+  a {
+    color: $color-text-secondary;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+.feed-link {
+  margin: 0;
+
+  a {
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}

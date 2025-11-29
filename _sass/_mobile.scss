@@ -1,0 +1,241 @@
+// ==========================================================================
+// Mobile Styles
+// ==========================================================================
+
+// Mobile-only utility
+.mobile-only {
+  @media (min-width: $breakpoint-md) {
+    display: none !important;
+  }
+}
+
+.mobile-hidden {
+  @media (max-width: $breakpoint-md - 1px) {
+    display: none !important;
+  }
+}
+
+.desktop-nav {
+  display: none;
+
+  @media (min-width: $breakpoint-md) {
+    display: block;
+  }
+}
+
+.desktop-search {
+  display: none;
+
+  @media (min-width: $breakpoint-md) {
+    display: block;
+  }
+}
+
+// Mobile menu overlay
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-index-overlay;
+  background-color: $color-background;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity $transition-base, visibility $transition-base;
+
+  &[hidden] {
+    display: block; // Override hidden to allow transition
+    pointer-events: none;
+  }
+
+  &:not([hidden]) {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  @media (min-width: $breakpoint-md) {
+    display: none !important;
+  }
+}
+
+.mobile-menu-container {
+  padding: $spacing-lg;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  border-bottom: 1px solid $color-border-light;
+}
+
+.mobile-menu-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.mobile-menu-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: $color-text-secondary;
+  cursor: pointer;
+  border-radius: $border-radius-md;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-background-secondary;
+    color: $color-text;
+  }
+}
+
+// Mobile search
+.mobile-search {
+  margin-bottom: $spacing-xl;
+
+  .search-input-wrapper {
+    position: relative;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: $spacing-md;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-muted;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: $spacing-md $spacing-md $spacing-md calc(#{$spacing-md} + 28px);
+    font-size: 1rem;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-lg;
+    background-color: $color-background-secondary;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+      background-color: $color-background;
+    }
+  }
+
+  .search-results {
+    margin-top: $spacing-md;
+  }
+}
+
+// Mobile navigation
+.mobile-navigation {
+  flex: 1;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-nav-item {
+  margin: 0;
+  border-bottom: 1px solid $color-border-light;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  a {
+    display: block;
+    padding: $spacing-lg 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: $color-text;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &.active a {
+    color: $color-primary;
+  }
+}
+
+// Mobile social links
+.mobile-social {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-lg;
+  padding-top: $spacing-xl;
+  margin-top: auto;
+  border-top: 1px solid $color-border-light;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: $color-text-secondary;
+    background-color: $color-background-secondary;
+    border-radius: $border-radius-md;
+    transition: all $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+      background-color: rgba($color-primary, 0.1);
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: $breakpoint-md - 1px) {
+  .site-wrapper {
+    padding: $spacing-md;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+  }
+
+  .post .post-title,
+  .note .note-title {
+    font-size: 1.75rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-content {
+    text-align: center;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+}
+
+// Lock body scroll when mobile menu is open
+body.mobile-menu-open {
+  overflow: hidden;
+}
